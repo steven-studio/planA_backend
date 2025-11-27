@@ -2,6 +2,10 @@
 import express from "express";
 import cors from "cors";
 import morgan from "morgan";
+
+import swaggerUi from "swagger-ui-express";
+import { swaggerSpec } from "./swagger.js";
+
 import userAuthRoutes from "./routes/user/authRoutes.js";
 import adminAuthRoutes from "./routes/admin/authRoutes.js";
 import userLoanRoutes from "./routes/user/userLoanRoutes.js";
@@ -30,6 +34,9 @@ app.use(express.json());
 if (process.env.NODE_ENV === "development") {
   app.use(morgan("dev"));
 }
+
+// Swagger UI endpoint
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // USER ROUTES
 app.use("/api/user", userAuthRoutes);
